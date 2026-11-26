@@ -14,9 +14,10 @@ Verarbeitung ein Mensch eingreifen muss. Kompilierung und Bild-Rendering laufen
 **headless in Node** (µCSS/µPS) — kein Desktop-Editor für den Build, kein GUI,
 direkte Gulp-/CI-Anbindung. PSD-Entwürfe pflegt man in
 [Affinity](https://affinity.studio/download), [Photopea](https://www.photopea.com/),
-Adobe Photoshop, Photon Studio oder einer anderen App, die PSD schreibt. µCSS™ hat
-**keine Photon-Studio-Integration**; eine öffentliche Scripting-API ist hier weder
-dokumentiert noch angebunden. Falls eine später erscheint, bleibt das *editorbasierte*
+Adobe Photoshop, [Photon Studio](https://tenzen.studio/photon/),
+[PhotoCraft](https://getartcraft.com/) (ArtCraft) oder einer anderen App, die PSD
+schreibt. µCSS™ hat **keine Photon-Studio- oder PhotoCraft/ArtCraft-Integration**.
+Editor-Scripting oder Agent-/CLI-Steuerung einer Desktop-App bleibt *editorbasierte*
 Automatisierung — µCSS™ bleibt die Klasse „keine manuellen Schritte“. Photoshop-Exports
 bleiben optional für µPS-Referenzregression, nicht für den Produktions-Build.
 
@@ -565,11 +566,11 @@ sidecarName, namespace, vars, warnings, notes }`. CLI/Gulp:
 
 ### D11 — PSD-Authoring (Editor frei wählbar), Watch und Draft-Workflow (µPS)
 
-**Kein Editor ist vorgeschrieben** — Affinity, Adobe Photoshop, Photopea, Photon Studio
-oder die OS-Standard-App sind **Authoring**-Optionen. Photon Studio ist **kein**
-`OpenDrafts`-App-Schlüssel und **nicht** integriert; eine öffentliche Scripting-API
-wird hier nicht angenommen. Der **Build** (µPS in Node) ist davon unabhängig;
-entscheidend ist nur: PSD speichern → `WatchDrafts` / Rebuild.
+**Kein Editor ist vorgeschrieben** — Affinity, Adobe Photoshop, Photopea, Photon Studio,
+PhotoCraft (ArtCraft) oder die OS-Standard-App sind **Authoring**-Optionen. Photon Studio
+und PhotoCraft sind **keine** `OpenDrafts`-App-Schlüssel und **nicht** integriert;
+Editor-Scripting/Agent-CLI bleibt editorbasierte Automatisierung. Der **Build** (µPS in
+Node) ist davon unabhängig; entscheidend ist nur: PSD speichern → `WatchDrafts` / Rebuild.
 
 | Editor | Öffnen (µPS) | Hinweis |
 | :--- | :--- | :--- |
@@ -593,7 +594,7 @@ wie bei Desktop-Editoren. [URL/API](https://www.photopea.com/api/) — siehe **D
 
 | Phase | Werkzeug | Aufgabe |
 | :--- | :--- | :--- |
-| Authoring | Affinity, Photoshop, Photopea, Photon Studio oder OS-Standard | Geschichtete PSD-Entwürfe pflegen (`layouts/`, `icons/`, …) |
+| Authoring | Affinity, Photoshop, Photopea, Photon Studio, PhotoCraft oder OS-Standard | Geschichtete PSD-Entwürfe pflegen (`layouts/`, `icons/`, …) |
 | Trigger | `WatchDrafts` (µPS) + `gulp.watch` (Projekt) | `mtime`-Änderung nach Speichern (Debounce ~1,5 s) |
 | Verarbeitung | µPS (`ButtonAndIconCreator`, Compositor, …) | Ebenen lesen, Stile übertragen, compositen, PNG-Serien — **headless in Node** |
 | Optional | `OpenDrafts` / `OpenPhotopeaDrafts` | Entwurf im gewählten Editor öffnen |

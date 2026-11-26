@@ -26,7 +26,7 @@ Im Gegensatz zu µCSS™ 1 läuft Version 2 vollständig in Node.js (ab Version 
 
 ## Paketversionen und µGulp ready
 
-Diese Ausgabe beschreibt µCSS 2.5.20, µPS 1.3.6, µFT 0.2.0 und µAU 0.1.8.
+Diese Ausgabe beschreibt µCSS 2.5.21, µPS 1.3.6, µFT 0.2.0 und µAU 0.1.8.
 
 Die vier Pakete sind µGulp ready. Öffentliche Produktinformationen und Installationslinks stehen unter https://microgulp.dev bereit. Das Task-Dashboard ist optional; alle Build-Aufgaben funktionieren auch über die gewöhnliche Gulp-Kommandozeile.
 
@@ -47,17 +47,17 @@ Die Trennlinie ist nicht, welchen Editor man besitzt, und nicht die reine Geschw
 | Jemand muss beurteilen, ändern oder entscheiden | Interaktiver Editor bzw. Editor-Scripting |
 | Input → Output ohne manuelle Schritte | µCSS™ |
 
-Wenn die Bildverarbeitung zwischen Eingabe und Ausgabe keine Benutzerinteraktion braucht, braucht sie wahrscheinlich auch keinen Desktop-Bildeditor. µCSS™ ist genau für diese vollautomatischen Abläufe gebaut. Es ersetzt Photoshop, Photon Studio oder andere Desktop-Editoren nicht.
+Wenn die Bildverarbeitung zwischen Eingabe und Ausgabe keine Benutzerinteraktion braucht, braucht sie wahrscheinlich auch keinen Desktop-Bildeditor. µCSS™ ist genau für diese vollautomatischen Abläufe gebaut. Es ersetzt Photoshop, Photon Studio, PhotoCraft oder andere Desktop-Editoren nicht.
 
 Drei Ebenen:
 
-1. **Interaktive Bearbeitung** — Adobe Photoshop, [Affinity](https://affinity.studio/download), [Photon Studio](https://tenzen.studio/photon/), [Photopea](https://www.photopea.com/): visuelle Arbeit, manuelle Entscheidungen und Zwischenschritte.
-2. **Editor-Scripting** — Automatisierung *innerhalb* eines Desktop-Editors (ExtendScript, Aktionen und Vergleichbares). Weiterhin an diese Anwendung, ihr Dokumentmodell und typischerweise GUI und Start gebunden. Photon Studio ist ein neuer interaktiver Editor; eine öffentliche Scripting-API ist in diesem Projekt **nicht** dokumentiert und **nicht** integriert. Falls eine später erscheint, bleibt Photon Studio plus Scripting *editorbasierte* Automatisierung.
+1. **Interaktive Bearbeitung** — Adobe Photoshop, [Affinity](https://affinity.studio/download), [Photon Studio](https://tenzen.studio/photon/), [PhotoCraft](https://getartcraft.com/) (ArtCraft), [Photopea](https://www.photopea.com/): visuelle Arbeit, manuelle Entscheidungen und Zwischenschritte.
+2. **Editor-Scripting** — Automatisierung *innerhalb* eines Desktop-Editors (ExtendScript, Aktionen, Agent-/CLI-Steuerung soweit der Editor sie anbietet, und Vergleichbares). Weiterhin an diese Anwendung, ihr Dokumentmodell und typischerweise GUI und Start gebunden. Photon Studio und PhotoCraft/ArtCraft sind neue interaktive Optionen; µCSS™ hat **keine** Integration mit beiden. Editor-Scripting bleibt *editorbasierte* Automatisierung.
 3. **Headless Pipeline (µCSS™ / µPS)** — vollautomatische Verarbeitung in Node/Gulp: keine GUI, keine Desktop-Anwendung, keine manuellen Zwischenschritte. Nativer Einsatz für Batch-Arbeit und CI/CD.
 
 Die Werkzeuge können sich überschneiden; sie adressieren unterschiedliche Ablaufarten. Performance ist eine Folge dieser Architektur: vollautomatischer Ablauf → kein Editor nötig → kein Start-/UI-/Anwendungs-Overhead → potentiell deutlich schnellere Verarbeitung. Dieses Handbuch enthält keine Vergleichsbenchmarks gegen Editoren.
 
-Geschichtete PSD-Entwürfe pflegt man mit **beliebigem Editor**, der PSD schreibt. **Affinity**, **Photopea** und **Adobe Photoshop** sind gängige Optionen; Photon Studio kann ebenso für interaktive Arbeit genutzt werden. Als PSD speichern; µPS liest dieselbe Ebenenstruktur. Kompilierung und Rendering bleiben in Node.
+Geschichtete PSD-Entwürfe pflegt man mit **beliebigem Editor**, der PSD schreibt. **Affinity**, **Photopea** und **Adobe Photoshop** sind gängige Optionen; Photon Studio und PhotoCraft (ArtCraft) können ebenso für interaktive Arbeit genutzt werden. Als PSD speichern; µPS liest dieselbe Ebenenstruktur. Kompilierung und Rendering bleiben in Node.
 
 ## Draft-Workflow (Authoring + Watch)
 
@@ -74,7 +74,7 @@ Die Automatisierung teilt sich für alle Editoren gleich:
 
 | Schritt | Werkzeug | Rolle |
 | :--- | :--- | :--- |
-| Authoring | Ihr Editor (Affinity, Photoshop, Photopea, Photon Studio, …) | Geschichtete PSD-Entwürfe pflegen |
+| Authoring | Ihr Editor (Affinity, Photoshop, Photopea, Photon Studio, PhotoCraft, …) | Geschichtete PSD-Entwürfe pflegen |
 | Trigger | PSD speichern → `WatchDrafts` (µPS) oder `gulp.watch` | Entprellter Rebuild (~1,5 s) |
 | Verarbeitung | µPS in Node | Ebenen lesen, Stile übertragen, compositen, PNG-Export |
 | Optional | `OpenDrafts` / `OpenPhotopeaDrafts` | Entwurf im gewählten Editor öffnen |
@@ -428,7 +428,7 @@ Ausführliche Referenz aller Bildgeneratoren, DSD-Format, Draft-Workflow und Ras
 
 Das Schwester-Modul **µPS** (`gulp-mu-ps`, Anzeigename **µPS**) ist die headless Bildverarbeitung: PNG-Serien und Sprite-Atlanten aus geschichteten PSD-Entwürfen. µCSS™ bindet µPS über `media`-Steps und Sprite-/Cursor-Direktiven ein; µPS ist auch **standalone** per `npm install gulp-mu-ps` nutzbar.
 
-PSD-Quellen liest µPS über `ag-psd`, Bildverarbeitung läuft über `sharp`. Für den Build wird kein Desktop-Editor gestartet. Interaktives Authoring bleibt in **[Affinity](https://affinity.studio/download)**, **[Photopea](https://www.photopea.com/)** (Browser, volle PSD), Adobe Photoshop, Photon Studio oder einem anderen Editor. Es gibt **keine Photon-Studio-Integration** und keine angenommene öffentliche Scripting-API. Die wichtigsten Fülloptionen sind nachgebildet (Schlagschatten, Verläufe, Schein, Relief, **Kontur**, **Glanz**); Musterüberlagerung und exakte Verlauf-Konturen fehlen — Details im Kapitel *PSD-Compositor*.
+PSD-Quellen liest µPS über `ag-psd`, Bildverarbeitung läuft über `sharp`. Für den Build wird kein Desktop-Editor gestartet. Interaktives Authoring bleibt in **[Affinity](https://affinity.studio/download)**, **[Photopea](https://www.photopea.com/)** (Browser, volle PSD), Adobe Photoshop, [Photon Studio](https://tenzen.studio/photon/), [PhotoCraft](https://getartcraft.com/) (ArtCraft) oder einem anderen Editor. Es gibt **keine Photon-Studio- oder PhotoCraft/ArtCraft-Integration**. Die wichtigsten Fülloptionen sind nachgebildet (Schlagschatten, Verläufe, Schein, Relief, **Kontur**, **Glanz**); Musterüberlagerung und exakte Verlauf-Konturen fehlen — Details im Kapitel *PSD-Compositor*.
 
 ## API-Übersicht
 
@@ -1780,6 +1780,7 @@ Bewusst **nicht** übernommen wurden aus dem alten µCSS™:
 | 2026-09 | 2.5.18 | Handbuch *microFT*: OpenType-Color-Fonts und Emoji-Fonts (COLR/CPAL v0/v1, SVG-in-OpenType, CBDT/CBLC, sbix). **µFT** 0.2.0 verpackt vorhandene TTF/OTF/WOFF/WOFF2-Dateien ohne Color-Tables zu verwerfen. |
 | 2026-10 | 2.5.19 | Doku/READMEs: µCSS als vollautomatische Pipeline (keine manuellen Schritte) gegenüber interaktiven Editoren und Editor-Scripting; Photon Studio ohne angenommene Scripting-API oder Integration. |
 | 2026-10 | 2.5.20 | Doku/READMEs: Link zu Photon Studio ([tenzen.studio/photon](https://tenzen.studio/photon/)) in Authoring-Tabellen und Projekt-Links. |
+| 2026-11 | 2.5.21 | Doku/READMEs: PhotoCraft ([ArtCraft](https://getartcraft.com/)) als interaktive Photoshop-Alternative neben Photon Studio; keine PhotoCraft/ArtCraft-Integration. |
 
 # Rechtliches
 
@@ -1797,7 +1798,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## Marken
 
-Photoshop ist eine eingetragene Marke von Adobe Inc.; Affinity Photo ist eine Marke von Serif (Europe) Ltd. Photopea ist ein unabhängiger Online-Fotoeditor ([photopea.com](https://www.photopea.com/)). Photon Studio ist ein kostenloser Desktop-Bildeditor von Tenzen Studio ([tenzen.studio/photon](https://tenzen.studio/photon/)). Die Nennung von Namen und Produkten dient ausschließlich der Information und stellt keinen Missbrauch der jeweiligen Handelsnamen oder Marken dar.
+Photoshop ist eine eingetragene Marke von Adobe Inc.; Affinity Photo ist eine Marke von Serif (Europe) Ltd. Photopea ist ein unabhängiger Online-Fotoeditor ([photopea.com](https://www.photopea.com/)). Photon Studio ist ein kostenloser Desktop-Bildeditor von Tenzen Studio ([tenzen.studio/photon](https://tenzen.studio/photon/)). PhotoCraft ist ArtCrafts Open-Source-Bildeditor ([getartcraft.com](https://getartcraft.com/)). Die Nennung von Namen und Produkten dient ausschließlich der Information und stellt keinen Missbrauch der jeweiligen Handelsnamen oder Marken dar.
 
 ## Verwendete Bibliotheken
 

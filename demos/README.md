@@ -64,7 +64,7 @@ npx --yes serve demos -p 5173
 - *Atari ST gimmick in the browser* (hand-pixelled sprites, 2026 build pipeline)
 - *Sound atlas from the manifest* (four WAVs → one blob + JSON, fly buzz + swat)
 - *µCSS™ 1 Photoshop vs µCSS™ 2 Node* (same assets, modern build)
-- *Headless Node pipeline* — no desktop editor for the build; PSD drafts in [Affinity](https://affinity.studio/download), Photopea, Photoshop or another editor
+- *Headless Node pipeline* — no desktop editor for the build; PSD drafts in [Affinity](https://affinity.studio/download), [Photon Studio](https://tenzen.studio/photon/), [PhotoCraft](https://getartcraft.com/), Photopea, Photoshop or another editor
 
 ## Asset provenance
 

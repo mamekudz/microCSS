@@ -1,4 +1,4 @@
-# µCSS™ V2.5.20 (microCSS)
+# µCSS™ V2.5.21 (microCSS)
 
 ## English
 
@@ -25,9 +25,9 @@ If your image-processing workflow requires no human interaction between input an
 | Someone must judge, retouch or decide | Interactive editor or editor scripting |
 | Input → output with no manual steps | µCSS™ |
 
-Desktop editors ([Adobe Photoshop](https://www.adobe.com/products/photoshop.html), [Affinity](https://affinity.studio/download), [Photon Studio](https://tenzen.studio/photon/), [Photopea](https://www.photopea.com/)) remain the right tools when a person needs to interact with the artwork. The dividing line is not which editor you own. µCSS™ is not a replacement for those editors.
+Desktop editors ([Adobe Photoshop](https://www.adobe.com/products/photoshop.html), [Affinity](https://affinity.studio/download), [Photon Studio](https://tenzen.studio/photon/), [PhotoCraft](https://getartcraft.com/) (ArtCraft), [Photopea](https://www.photopea.com/)) remain the right tools when a person needs to interact with the artwork. The dividing line is not which editor you own. µCSS™ is not a replacement for those editors.
 
-[Photon Studio](https://tenzen.studio/photon/) is a recent free desktop option for interactive work (macOS, Windows, Linux; PSD open/save). This package has **no Photon Studio integration**. A public scripting API is not documented or wired here. If one appears later, Photon Studio plus scripting would still be *editor-based* automation. µCSS™ remains the other class: fully automatic processing with no manual intermediate steps.
+[Photon Studio](https://tenzen.studio/photon/) and [PhotoCraft](https://getartcraft.com/) (ArtCraft’s open-source image editor) are recent free desktop options for interactive work. This package has **no Photon Studio or PhotoCraft/ArtCraft integration**. Editor scripting or agent/CLI control of a desktop app, where available, remains *editor-based* automation. µCSS™ remains the other class: fully automatic processing with no manual intermediate steps.
 
 | Workflow | Interactive editor | Editor scripting | µCSS™ (headless) |
 | :--- | :--- | :--- | :--- |
@@ -52,6 +52,7 @@ The detailed manual ships with this package as a PDF — **`docs/microCSS-en.pdf
 | **[Affinity](https://affinity.studio/download)** | `OpenDrafts(path, { app: "affinity" })` | `MU_DRAFT_APP=affinity`, optional `MU_AFFINITY_EXE` |
 | **Adobe Photoshop** | `OpenDrafts(path, { app: "default" })` if `.psd` is associated, or `{ app: "<path/to/Photoshop.exe>" }` | CC license on your side; **not** required for the build |
 | **[Photon Studio](https://tenzen.studio/photon/)** | `OpenDrafts(path, { app: "<path/to/Photon.exe>" })` or OS default if associated | Interactive authoring only; **no** dedicated `MU_DRAFT_APP` key |
+| **[PhotoCraft](https://getartcraft.com/)** (ArtCraft) | `OpenDrafts(path, { app: "<path/to/PhotoCraft.exe>" })` or OS default if associated | Interactive authoring only; **no** dedicated `MU_DRAFT_APP` key |
 | **[Photopea](https://www.photopea.com/)** (browser) | `await OpenPhotopeaDrafts(path)` | `--app photopea` / `MU_DRAFT_APP=photopea` (async API) |
 | **OS default** | `OpenDrafts(path)` | `MU_DRAFT_APP=default` (default) |
 
@@ -68,6 +69,7 @@ Save as PSD; µPS reads the same layer structure regardless of editor. Compilati
 | **µAU** | [npm](https://www.npmjs.com/package/gulp-mu-au) · [source](https://github.com/mamekudz/microCSS/tree/master/gulp-mu-au) |
 | **Affinity (PSD authoring)** | [affinity.studio/download](https://affinity.studio/download) — free desktop app |
 | **Photon Studio (PSD authoring)** | [tenzen.studio/photon](https://tenzen.studio/photon/) — free desktop editor (macOS / Windows / Linux) |
+| **PhotoCraft / ArtCraft (PSD authoring)** | [getartcraft.com](https://getartcraft.com/) — open-source image editor (PhotoCraft) from ArtCraft |
 | **Photopea (PSD authoring)** | [photopea.com](https://www.photopea.com/) — free online editor, full PSD |
 
 ## µGulp Ready
@@ -292,7 +294,7 @@ MIT
 
 ## Deutsch
 
-# µCSS™ V2.5.20 (microCSS)
+# µCSS™ V2.5.21 (microCSS)
 
 *[English](#english) · Deutsch (unten)* · npm: [`gulp-mu-css`](https://www.npmjs.com/package/gulp-mu-css) · [![npm version](https://img.shields.io/npm/v/gulp-mu-css.svg)](https://www.npmjs.com/package/gulp-mu-css)
 
@@ -307,9 +309,9 @@ Wenn die Bildverarbeitung zwischen Eingabe und Ausgabe keine Benutzerinteraktion
 | Jemand muss beurteilen, ändern oder entscheiden | Interaktiver Editor bzw. Editor-Scripting |
 | Input → Output ohne manuelle Schritte | µCSS™ |
 
-Desktop-Editoren ([Adobe Photoshop](https://www.adobe.com/products/photoshop.html), [Affinity](https://affinity.studio/download), [Photon Studio](https://tenzen.studio/photon/), [Photopea](https://www.photopea.com/)) bleiben richtig, wenn ein Mensch die Grafik bearbeiten muss. Die Trennlinie ist nicht, welchen Editor man besitzt. µCSS™ ersetzt diese Editoren nicht.
+Desktop-Editoren ([Adobe Photoshop](https://www.adobe.com/products/photoshop.html), [Affinity](https://affinity.studio/download), [Photon Studio](https://tenzen.studio/photon/), [PhotoCraft](https://getartcraft.com/) (ArtCraft), [Photopea](https://www.photopea.com/)) bleiben richtig, wenn ein Mensch die Grafik bearbeiten muss. Die Trennlinie ist nicht, welchen Editor man besitzt. µCSS™ ersetzt diese Editoren nicht.
 
-[Photon Studio](https://tenzen.studio/photon/) ist eine neue kostenlose Desktop-Option für interaktive Arbeit (macOS, Windows, Linux; PSD öffnen/speichern). Dieses Paket hat **keine Photon-Studio-Integration**. Eine öffentliche Scripting-API ist hier weder dokumentiert noch angebunden. Falls eine später erscheint, bleibt Photon Studio plus Scripting *editorbasierte* Automatisierung. µCSS™ bleibt die andere Klasse: vollautomatische Verarbeitung ohne manuelle Zwischenschritte.
+[Photon Studio](https://tenzen.studio/photon/) und [PhotoCraft](https://getartcraft.com/) (ArtCrafts Open-Source-Bildeditor) sind neue kostenlose Desktop-Optionen für interaktive Arbeit. Dieses Paket hat **keine Photon-Studio- oder PhotoCraft/ArtCraft-Integration**. Editor-Scripting oder Agent-/CLI-Steuerung einer Desktop-App bleibt, wo vorhanden, *editorbasierte* Automatisierung. µCSS™ bleibt die andere Klasse: vollautomatische Verarbeitung ohne manuelle Zwischenschritte.
 
 | Ablauf | Interaktiver Editor | Editor-Scripting | µCSS™ (headless) |
 | :--- | :--- | :--- | :--- |
@@ -334,6 +336,7 @@ Das ausführliche Handbuch liegt diesem Paket als PDF bei: **`docs/microCSS-de.p
 | **[Affinity](https://affinity.studio/download)** | `OpenDrafts(pfad, { app: "affinity" })` | `MU_DRAFT_APP=affinity`, optional `MU_AFFINITY_EXE` |
 | **Adobe Photoshop** | `OpenDrafts(pfad, { app: "default" })` wenn `.psd` verknüpft, oder `{ app: "<Pfad/Photoshop.exe>" }` | CC-Lizenz bei Ihnen; für den **Build nicht** nötig |
 | **[Photon Studio](https://tenzen.studio/photon/)** | `OpenDrafts(pfad, { app: "<Pfad/Photon.exe>" })` oder OS-Standard, wenn verknüpft | Nur interaktives Authoring; **kein** eigener `MU_DRAFT_APP`-Schlüssel |
+| **[PhotoCraft](https://getartcraft.com/)** (ArtCraft) | `OpenDrafts(pfad, { app: "<Pfad/PhotoCraft.exe>" })` oder OS-Standard, wenn verknüpft | Nur interaktives Authoring; **kein** eigener `MU_DRAFT_APP`-Schlüssel |
 | **[Photopea](https://www.photopea.com/)** (Browser) | `await OpenPhotopeaDrafts(pfad)` | `--app photopea` / `MU_DRAFT_APP=photopea` (async) |
 | **OS-Standard** | `OpenDrafts(pfad)` | `MU_DRAFT_APP=default` (Default) |
 
@@ -350,6 +353,7 @@ Als PSD speichern; µPS liest dieselbe Ebenenstruktur unabhängig vom Editor. Ko
 | **µAU** | [npm](https://www.npmjs.com/package/gulp-mu-au) · [Quellcode](https://github.com/mamekudz/microCSS/tree/master/gulp-mu-au) |
 | **Affinity (PSD-Authoring)** | [affinity.studio/download](https://affinity.studio/download) — kostenlose Desktop-App |
 | **Photon Studio (PSD-Authoring)** | [tenzen.studio/photon](https://tenzen.studio/photon/) — kostenloser Desktop-Editor (macOS / Windows / Linux) |
+| **PhotoCraft / ArtCraft (PSD-Authoring)** | [getartcraft.com](https://getartcraft.com/) — Open-Source-Bildeditor (PhotoCraft) von ArtCraft |
 | **Photopea (PSD-Authoring)** | [photopea.com](https://www.photopea.com/) — kostenloser Online-Editor, volle PSD |
 
 ## µGulp Ready
