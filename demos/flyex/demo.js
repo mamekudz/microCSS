@@ -439,9 +439,11 @@ async function _Boot() {
 	}
 
 	async function _ReleaseFlies(_event) {
+		root.scrollIntoView({ block: "nearest" });
+		try { root.focus({ preventScroll: true }); } catch { /* ignore */ }
 		await _EnsureStarted();
 		demo.StartInvasion();
-		_event.preventDefault();
+		if (_event && !_event.defaultPrevented) _event.preventDefault();
 	}
 
 	root.addEventListener("pointerdown", async (_event) => {
@@ -459,10 +461,14 @@ async function _Boot() {
 	document.addEventListener("keydown", async (_event) => {
 		if (_event.target.matches("input, textarea, select")) return;
 		if (_event.code === "Space") {
+			// Prevent page scroll before any await (audio unlock); otherwise Space
+			// scrolls the demo away and looks like the invasion never started.
+			_event.preventDefault();
 			await _ReleaseFlies(_event);
 			return;
 		}
 		if (_GetKeyMapping(_event) === KEY_CTRL_F6) {
+			_event.preventDefault();
 			await _ReleaseFlies(_event);
 		}
 	});
